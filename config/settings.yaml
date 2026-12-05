@@ -1,0 +1,54 @@
+# Name must match the dropdown entry EXACTLY as shown in the app (copy it from the app).
+restaurant: "MY_SELECTED_RESTAURANT"
+
+meals:
+  breakfast: true
+  lunch: true
+  dinner: true
+
+schedule:
+  time: "00:05"
+  timezone: "Africa/Algiers"
+  catch_up_grace_hours: 6      # if the Mac was asleep at 00:05, still run on wake within this window
+
+notifications:
+  enabled: true
+  telegram_enabled: false
+
+retries:
+  max_attempts: 3              # whole-run retries, only for aborted runs (never for the confirm click)
+  backoff_seconds: 30
+
+# SAFETY: dry run never presses "تأكيد الحجز". Switch to false only after Phase 4 validation.
+dry_run: true
+safety:
+  # Set to true ONLY after you confirmed (via `inspect` + a dry run) that the bot correctly
+  # parses the "عرض حجوزاتي" screen. Live mode refuses to start otherwise.
+  reservation_list_validated: false
+  # Live mode: after clicking a date / meal the bot requires the UI to REPORT it as selected
+  # (selected/checked attribute). If your app doesn't expose that, live runs fail closed. Set false
+  # only after inspecting the UI dump and accepting that wrong selections are caught only by post-verification.
+  require_selection_state: true
+
+appium:
+  url: "http://127.0.0.1:4723"
+  udid: ""                     # optional; from `adb devices`
+
+app:
+  package: ""                  # REQUIRED: discover with scripts/inspect_app.sh (not guessed)
+
+ui:
+  # Texts below come from the supplied screenshots. Login-screen values are UNKNOWN (no login
+  # screenshot was provided) and must be filled in during Phase 4.
+  login_button_texts: []       # e.g. ["تسجيل الدخول"] - fill after inspecting the login screen
+  human_challenge_texts: ["captcha", "CAPTCHA", "كابتشا", "رمز التحقق", "OTP"]
+  login_error_texts: []
+  success_texts: []            # optional; verification never depends on them
+  error_texts: []
+  # --- reservation list reading (the 'عرض حجوزاتي' screen was NOT in the PDF; all UNVALIDATED defaults) ---
+  # reservations_screen_markers: ["حجوزات"]      # ALL must be on screen (default is a guess: set from the real dump)
+  # reservations_empty_markers: []               # text shown when you have NO reservations; REQUIRED if you may have none
+  # reservations_error_markers: ["خطأ", "إعادة المحاولة", "لا يوجد اتصال", "error", "retry"]
+  # booking_screen_markers: ["اختر تاريخ", "تأكيد الحجز"]   # must be absent on the list screen
+  # reservations_exclusive_screen: true          # false if the list is an overlay on the booking screen
+  # reservation_date_format: ISO                 # ISO | DMY | MDY. Non-ISO numeric dates are refused until set
