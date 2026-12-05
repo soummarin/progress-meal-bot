@@ -1,0 +1,72 @@
+Test run in sandbox (Python 3.12.3, unittest). NO Android device, NO Appium, NO ADB: real-app behaviour NOT validated.
+Sat Dec  5 00:54:39 UTC 2026
+test_1_already_booked_skipped ... ok
+test_2_missing_meal_booked_and_only_missing ... ok
+test_3_ineligible_date_and_meal_skipped ... ok
+test_4_failed_login_prevents_booking ... ok
+test_5_ambiguous_submission_never_duplicates ... ok
+test_6_verified_stored_in_sqlite ... ok
+test_7_restart_does_not_duplicate ... ok
+test_8_window_shift_adapts ... ok
+test_9_wrong_restaurant_not_touched ... ok
+test_ambiguous_but_visible_is_verified ... ok
+test_crash_after_click_blocks_resubmission ... ok
+test_dry_run_never_confirms ... ok
+test_network_failure_during_verification_is_uncertain ... ok
+test_respects_meal_preferences ... ok
+test_unknown_restaurant_in_dropdown_fails_safely ... ok
+test_clear_uncertain ... ok
+test_config_validation ... ok
+test_report_format ... ok
+test_yaml_loads ... ok
+test_norm_arabic ... ok
+test_parse_date_chips ... ok
+test_resolve_day_month_boundary ... ok
+test_catch_up_rules ... ok
+test_next_run_uses_algiers_tz ... ok
+test_serve_fires_once_at_slot_and_not_again ... ok
+test_dry_run_preserved_with_real_reader ... ok
+test_parsed_existing_reservation_skips ... ok
+test_real_empty_list_with_marker_allows_booking_then_verifies ... ok
+test_uncertain_submission_halts_remaining_submissions ... ok
+test_unreadable_verification_is_uncertain_and_halts_later_items ... ok
+test_arabic_indic_digits ... ok
+test_date_meal_restaurant_in_separate_elements ... ok
+test_duplicate_rows_collapsed ... ok
+test_empty_marker_plus_rows_is_contradiction ... ok
+test_empty_with_configured_marker_is_confident_and_empty ... ok
+test_empty_without_marker_is_NOT_confident ... ok
+test_error_marker_fails ... ok
+test_incomplete_row_date_only ... ok
+test_incomplete_row_meal_only ... ok
+test_invalid_dates ... ok
+test_malformed_and_garbage_xml ... ok
+test_meal_without_date_header_layout_fails_closed ... ok
+test_no_markers_configured_fails ... ok
+test_non_iso_dates_refused_until_configured ... ok
+test_row_with_two_dates_is_ambiguous ... ok
+test_row_with_two_meals_is_ambiguous ... ok
+test_single_element_rows ... ok
+test_tolerant_mode_for_scroll_pages ... ok
+test_unknown_restaurant_is_marked_unknown_not_assumed ... ok
+test_unrelated_screen_rejected ... ok
+test_wrong_screen_booking_screen_rejected ... ok
+test_flapping_never_stable_raises ... ok
+test_never_readable_raises ... ok
+test_page_lost_during_scroll_raises ... ok
+test_partial_load_not_accepted_until_stable ... ok
+test_scroll_gap_without_overlap_raises ... ok
+test_scroll_gesture_failure_propagates ... ok
+test_scroll_never_ends_raises ... ok
+test_scroll_not_progressing_raises ... ok
+test_scroll_pagination_merges_with_overlap ... ok
+test_stable_reads_ok ... ok
+test_waits_through_loading_then_reads ... ok
+test_crashed_running_run_counts_as_attempt ... ok
+test_login_failure_not_retried_in_a_loop ... ok
+Ran 72 tests in 0.088s
+OK
+
+Mutation check: re-introducing the old bug (screen opened == complete list) makes 14 of the 72 tests FAIL; the fixed code passes all 72.
+Static check: python -m compileall OK (pyflakes/mypy not available in the sandbox).
+Test XML is SYNTHETIC, not a dump of the real application.
