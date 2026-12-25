@@ -63,7 +63,8 @@ def main(argv=None):
     db = DB(cfg.db_path)
     if a.cmd == "history":
         for r in db.history():
-            print(r["res_date"], r["meal"], r["status"], r["restaurant"]); return 0
+            print(r["res_date"], r["meal"], r["status"], r["restaurant"])
+        return 0
     if a.cmd == "clear-uncertain":
         print(f"cleared {db.clear_uncertain()} unresolved entries"); return 0
 
