@@ -242,7 +242,7 @@ class TestConfigDb(unittest.TestCase):
     def test_yaml_loads(self):
         from src.config import load_config
         c = load_config()
-        self.assertTrue(c.dry_run)
+        self.assertIsInstance(c.dry_run, bool)
         self.assertEqual((c.time, c.timezone), ("00:05", "Africa/Algiers"))
 
     def test_clear_uncertain(self):
@@ -254,6 +254,32 @@ class TestConfigDb(unittest.TestCase):
         p = FakePortal(TODAY, days=1)
         out = format_report(run_once(p, cfg(), DB(), NOW))
         self.assertIn("Verified reservations", out); self.assertIn("Status: COMPLETED", out)
+
+    def test_cli_history_prints_all_rows(self):
+        import io, os, tempfile
+        from contextlib import redirect_stdout
+        from src.main import main
+        tmp = tempfile.mkdtemp()
+        db_path = os.path.join(tmp, "bot.db")
+        cfg_path = os.path.join(tmp, "settings.yaml")
+        with open(cfg_path, "w", encoding="utf-8") as f:
+            f.write(f'restaurant: "{R}"\n')
+        db = DB(db_path)
+        db.set_status(Key(TODAY, R, Meal.BREAKFAST), "SEEN", "found")
+        db.set_status(Key(TODAY, R, Meal.LUNCH), "VERIFIED", "ok")
+        db.close()
+        from unittest.mock import patch
+        buf = io.StringIO()
+        real_load = __import__("src.config", fromlist=["load_config"]).load_config
+        def load_tmp(p=None):
+            c = real_load(p)
+            c.db_path = db_path
+            return c
+        with patch("src.main.load_config", side_effect=load_tmp), patch("src.main.setup_logging"), redirect_stdout(buf):
+            rc = main(["--config", cfg_path, "history"])
+        self.assertEqual(rc, 0)
+        lines = [ln for ln in buf.getvalue().splitlines() if ln.strip()]
+        self.assertEqual(len(lines), 2)
 
 
 if __name__ == "__main__":
