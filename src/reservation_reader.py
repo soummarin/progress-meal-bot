@@ -1,6 +1,8 @@
 """Reads the whole reservation list through callables (so it is testable without a phone).
 Raises ReservationReadError whenever the result is not trustworthy."""
 from __future__ import annotations
+from datetime import date
+
 from .portal import PortalError
 from .ui_parse import ReaderCfg, parse_reservation_screen
 
@@ -9,13 +11,14 @@ class ReservationReadError(PortalError):
     pass
 
 
-def read_reservations(get_source, scroll, is_scrollable, sleep, restaurant: str, rc: ReaderCfg) -> list:
+def read_reservations(get_source, scroll, is_scrollable, sleep, restaurant: str, rc: ReaderCfg,
+                      today: date | None = None) -> list:
     """get_source() -> page XML; is_scrollable() -> bool; scroll() -> bool 'more content remains'
     (must raise on gesture failure)."""
     prev_keys, last, scr = None, None, False
     for _ in range(rc.max_polls):                      # 1) wait for two identical confident snapshots
         scr = bool(is_scrollable())
-        p = parse_reservation_screen(get_source(), restaurant, rc, tolerant_attach=scr, require_content=True)
+        p = parse_reservation_screen(get_source(), restaurant, rc, tolerant_attach=scr, require_content=True, today=today)
         last = p
         if p.confident:
             keys = frozenset(p.rows)
@@ -36,7 +39,7 @@ def read_reservations(get_source, scroll, is_scrollable, sleep, restaurant: str,
     for _ in range(rc.max_scrolls):
         more = scroll()
         sleep(0.5)
-        q = parse_reservation_screen(get_source(), restaurant, rc, tolerant_attach=True, require_content=False)
+        q = parse_reservation_screen(get_source(), restaurant, rc, tolerant_attach=True, require_content=False, today=today)
         if not q.screen_ok or q.problems:
             raise ReservationReadError("scroll page not trustworthy: " + "; ".join(q.problems or ["screen lost"]))
         cur = set(q.rows)
