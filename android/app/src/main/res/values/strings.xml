@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Progress Meal Bot</string>
+    <string name="phase1_banner">Phase 1 — Embedded Python Smoke Test (FakePortal Dry-Run Only, No Real Booking)</string>
+    <string name="status_running">Initializing Python runtime…</string>
+    <string name="status_pass">PASS — Python core, SQLite, ZoneInfo, and FakePortal verified</string>
+    <string name="status_fail">FAIL — Check details / logcat</string>
+    <string name="btn_run_smoke">Run Phase 1 Smoke Test (FakePortal)</string>
+</resources>
